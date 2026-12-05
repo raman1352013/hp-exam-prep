@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Exam Prep — PYQ Mock Test Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 860px; margin: 0 auto; padding: 20px 16px 80px; }
+        
+        /* Header */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .header-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand { font-weight: 700; font-size: 1.15rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        select, button {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        select:focus, button:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+        button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+        button.btn-primary:hover { background: var(--primary-dark); }
+        button.btn-outline:hover { background: #f1f5f9; }
+        button.active-mode { background: #eff6ff; border-color: var(--primary); color: var(--primary); font-weight: 600; }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 18px 0;
+        }
+        .stat-box {
+            background: var(--card);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-val { font-size: 1.25rem; font-weight: 700; }
+        .stat-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+        /* Filters */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pill {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            border: 1px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+        }
+        .pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+        /* Question Card */
+        .q-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+        .badge {
+            background: #f1f5f9;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .q-text-en { font-size: 1.03rem; font-weight: 600; margin-bottom: 6px; }
+        .q-text-hi { font-size: 0.96rem; color: #334155; margin-bottom: 14px; }
+
+        .options { display: flex; flex-direction: column; gap: 9px; }
+        .opt-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-key {
+            font-weight: 700;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+        }
+        .opt-btn.selected { border-color: var(--primary); background: #eff6ff; }
+        .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+        .opt-btn.correct .opt-key { background: var(--success); color: #fff; }
+        .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7f1d1d; }
+        .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; }
+
+        .explanation {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            font-size: 0.9rem;
+            display: none;
+        }
+        .explanation.show { display: block; }
+
+        .bookmark-btn {
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            padding: 2px 6px;
+            color: var(--muted);
+        }
+        .bookmark-btn.saved { color: var(--warning); }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px dashed var(--border);
+            color: var(--muted);
+        }
+
+        /* Floating Submit Bar for Exam Mode */
+        .exam-footer {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 12px 20px;
+            display: none;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+        }
+        .exam-footer.show { display: flex; }
+
+        @media (max-width: 600px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .header-inner { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">📚 HP PYQ Mock Portal</div>
+        <div class="controls">
+            <select id="paperSelect" aria-label="Select Exam Paper"></select>
+            <button id="modePractice" class="active-mode" onclick="setMode('practice')">Practice Mode</button>
+            <button id="modeExam" class="btn-outline" onclick="setMode('exam')">Exam Mode</button>
+            <button class="btn-outline" onclick="resetProgress()" title="Clear saved answers for this paper">Reset</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="paperInfo" style="margin-bottom: 10px; color: var(--muted); font-size: 0.9rem;"></div>
+
+    <div class="stats-bar">
+        <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">Total</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statAttempted">0</div><div class="stat-lbl">Attempted</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">Correct</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">Wrong</div></div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="pill-group" id="subjectFilters"></div>
+        <div class="pill-group">
+            <button class="pill active" data-status="all" onclick="setStatusFilter('all', this)">All</button>
+            <button class="pill" data-status="unanswered" onclick="setStatusFilter('unanswered', this)">Unanswered</button>
+            <button class="pill" data-status="wrong" onclick="setStatusFilter('wrong', this)">Wrong</button>
+            <button class="pill" data-status="bookmarked" onclick="setStatusFilter('bookmarked', this)">★ Saved</button>
+        </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+</div>
+
+<div class="exam-footer" id="examFooter">
+    <span id="examSummaryText" style="align-self:center; font-weight:600; font-size:0.95rem;"></span>
+    <button class="btn-primary" id="submitExamBtn" onclick="submitExam()">Submit Test & View Answers</button>
+</div>
+
+<script>
+    let papersList = [];
+    let currentPaperId = '';
+    let questions = [];
+    let userAnswers = {};   // { qId: 'A' }
+    let bookmarks = {};     // { qId: true }
+    let mode = 'practice';  // 'practice' | 'exam'
+    let examSubmitted = false;
+    let selectedSubject = 'All';
+    let selectedStatus = 'all';
+
+    async function init() {
+        try {
+            const res = await fetch('papers.json');
+            papersList = await res.json();
+            const select = document.getElementById('paperSelect');
+            select.innerHTML = papersList.map(p => 
+                `<option value="${p.id}">${p.title}</option>`
+            ).join('');
+            select.addEventListener('change', (e) => loadPaper(e.target.value));
+            if (papersList.length > 0) {
+                await loadPaper(papersList[0].id);
+            }
+        } catch (err) {
+            document.getElementById('questionsContainer').innerHTML = 
+                `<div class="empty-state">Error loading <b>papers.json</b>. Make sure you are running on a local server or Vercel (not file:// directly).</div>`;
+        }
+    }
+
+    async function loadPaper(paperId) {
+        currentPaperId = paperId;
+        const meta = papersList.find(p => p.id === paperId);
+        document.getElementById('paperInfo').textContent = meta ? `${meta.exam} • ${meta.date || ''} • ${meta.description || ''}` : '';
+        
+        // Load saved state from localStorage
+        const saved = JSON.parse(localStorage.getItem(`pyq_${paperId}`) || '{}');
+        userAnswers = saved.answers || {};
+        bookmarks = saved.bookmarks || {};
+        examSubmitted = saved.examSubmitted || false;
+        selectedSubject = 'All';
+        selectedStatus = 'all';
+
+        try {
+            const res = await fetch(meta.file);
+            questions = await res.json();
+            buildSubjectFilters();
+            updateUI();
+        } catch (err) {
+            document.getElementById('questionsContainer').innerHTML = 
+                `<div class="empty-state">Could not load <b>${meta.file}</b>.</div>`;
+        }
+    }
+
+    function saveState() {
+        localStorage.setItem(`pyq_${currentPaperId}`, JSON.stringify({
+            answers: userAnswers,
+            bookmarks: bookmarks,
+            examSubmitted: examSubmitted
+        }));
+    }
+
+    function setMode(newMode) {
+        mode = newMode;
+        document.getElementById('modePractice').className = mode === 'practice' ? 'active-mode' : 'btn-outline';
+        document.getElementById('modeExam').className = mode === 'exam' ? 'active-mode' : 'btn-outline';
+        updateUI();
+    }
+
+    function submitExam() {
+        examSubmitted = true;
+        saveState();
+        updateUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProgress() {
+        if (!confirm('Clear all your attempted answers for this paper?')) return;
+        userAnswers = {};
+        examSubmitted = false;
+        saveState();
+        updateUI();
+    }
+
+    function buildSubjectFilters() {
+        const subjects = ['All', ...new Set(questions.map(q => q.subject).filter(Boolean))];
+        const container = document.getElementById('subjectFilters');
+        container.innerHTML = subjects.map(sub => 
+            `<button class="pill ${sub === selectedSubject ? 'active' : ''}" onclick="setSubjectFilter('${sub}', this)">${sub}</button>`
+        ).join('');
+    }
+
+    function setSubjectFilter(sub, btn) {
+        selectedSubject = sub;
+        document.querySelectorAll('#subjectFilters .pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderQuestions();
+    }
+
+    function setStatusFilter(status, btn) {
+        selectedStatus = status;
+        btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderQuestions();
+    }
+
+    function selectOption(qId, optKey) {
+        if (mode === 'practice' && userAnswers[qId]) return; // lock after answer in practice mode
+        if (mode === 'exam' && examSubmitted) return;
+        userAnswers[qId] = optKey;
+        saveState();
+        updateUI();
+    }
+
+    function toggleBookmark(qId) {
+        if (bookmarks[qId]) delete bookmarks[qId];
+        else bookmarks[qId] = true;
+        saveState();
+        renderQuestions();
+    }
+
+    function updateStats() {
+        let attempted = 0, correct = 0, wrong = 0;
+        const reveal = (mode === 'practice') || (mode === 'exam' && examSubmitted);
+
+        questions.forEach(q => {
+            const ans = userAnswers[q.id];
+            if (ans) {
+                attempted++;
+                if (reveal) {
+                    if (ans === q.answer) correct++;
+                    else wrong++;
+                }
+            }
+        });
+
+        document.getElementById('statTotal').textContent = questions.length;
+        document.getElementById('statAttempted').textContent = attempted;
+        document.getElementById('statCorrect').textContent = reveal ? correct : '—';
+        document.getElementById('statWrong').textContent = reveal ? wrong : '—';
+
+        const footer = document.getElementById('examFooter');
+        if (mode === 'exam' && !examSubmitted) {
+            footer.classList.add('show');
+            document.getElementById('examSummaryText').textContent = `Answered: ${attempted} / ${questions.length}`;
+        } else {
+            footer.classList.remove('show');
+        }
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        const filtered = questions.filter(q => {
+            if (selectedSubject !== 'All' && q.subject !== selectedSubject) return false;
+            const ans = userAnswers[q.id];
+            if (selectedStatus === 'unanswered' && ans) return false;
+            if (selectedStatus === 'wrong' && (!ans || ans === q.answer)) return false;
+            if (selectedStatus === 'bookmarked' && !bookmarks[q.id]) return false;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="empty-state">No questions match the current filter.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(q => {
+            const userAns = userAnswers[q.id];
+            const showResult = (mode === 'practice' && !!userAns) || (mode === 'exam' && examSubmitted);
+            const isBookmarked = !!bookmarks[q.id];
+
+            const optionsHtml = Object.entries(q.options).map(([key, val]) => {
+                let cls = 'opt-btn';
+                if (showResult) {
+                    if (key === q.answer) cls += ' correct';
+                    else if (key === userAns && userAns !== q.answer) cls += ' wrong';
+                } else if (userAns === key) {
+                    cls += ' selected';
+                }
+                const disabled = (mode === 'practice' && !!userAns) || (mode === 'exam' && examSubmitted) ? 'disabled' : '';
+                return `
+                    <button class="${cls}" ${disabled} onclick="selectOption(${q.id}, '${key}')">
+                        <span class="opt-key">${key}</span>
+                        <span>${val}</span>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <div class="q-card">
+                    <div class="q-meta">
+                        <div>
+                            <strong>Q.${q.id}</strong>
+                            ${q.subject ? `<span class="badge" style="margin-left:8px">${q.subject}</span>` : ''}
+                        </div>
+                        <button class="bookmark-btn ${isBookmarked ? 'saved' : ''}" onclick="toggleBookmark(${q.id})" title="Bookmark Question">
+                            ${isBookmarked ? '★ Saved' : '☆ Save'}
+                        </button>
+                    </div>
+                    <div class="q-text-en">${q.question_en}</div>
+                    ${q.question_hi ? `<div class="q-text-hi">${q.question_hi}</div>` : ''}
+                    <div class="options">${optionsHtml}</div>
+                    <div class="explanation ${showResult ? 'show' : ''}">
+                        <strong>Sahi Jawab: (${q.answer})</strong><br>
+                        ${q.explanation || ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateUI() {
+        updateStats();
+        renderQuestions();
+    }
+
+    init();
+</script>
+</body>
+</html>

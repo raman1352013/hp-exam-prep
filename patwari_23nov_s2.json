@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "subject": "Economics",
+    "question_en": "Which of the following is most commonly used to compare development between countries?",
+    "question_hi": "देशों के बीच विकास की तुलना करने के लिए निम्नलिखित में से किसका सबसे अधिक उपयोग किया जाता है?",
+    "options": {
+      "A": "Average income / औसत आय",
+      "B": "Population size / जनसंख्या घनत्व",
+      "C": "Number of schools / स्कूलों की संख्या",
+      "D": "Geographical area / भौगोलिक क्षेत्र"
+    },
+    "answer": "A",
+    "explanation": "World Bank aur international sansthayein deshon ke vikas ki tulna karne ke liye mukhya roop se Per Capita Income (औसत आय) ka istemal karti hain."
+  },
+  {
+    "id": 2,
+    "subject": "Economics",
+    "question_en": "Which combination of indicators most accurately reflects the broader promises of development?",
+    "question_hi": "संकेतकों का कौन-सा संयोजन, विकास के व्यापक वादों को सर्वाधिक यथार्थ रूप से दर्शाता है?",
+    "options": {
+      "A": "Higher agricultural output and increased technology adoption",
+      "B": "Rising literacy rates and declining poverty levels",
+      "C": "Increased foreign investment and urbanization",
+      "D": "Technological innovation and export growth"
+    },
+    "answer": "B",
+    "explanation": "Vikas ka matlab sirf aarthik badhotri nahi, balki behtar shiksha (saksharta) aur garibi mein kami bhi hai."
+  }
+]
